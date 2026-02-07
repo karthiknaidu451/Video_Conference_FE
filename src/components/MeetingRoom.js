@@ -29,6 +29,7 @@ export default function MeetingRoom() {
     const [isRecording, setIsRecording] = useState(false);
 
     const socketRef = useRef();
+    const handleWebSocketMessageRef = useRef();
     const userVideo = useRef();
     const peersRef = useRef([]);
     const participantsRef = useRef([]);
@@ -118,7 +119,7 @@ export default function MeetingRoom() {
                 if (!isEffectActive) return;
                 try {
                     const data = JSON.parse(event.data);
-                    handleWebSocketMessage(data);
+                    handleWebSocketMessageRef.current?.(data);
                 } catch (e) {
                     console.error("Error parsing WS message:", e);
                 }
@@ -182,7 +183,7 @@ export default function MeetingRoom() {
             peersRef.current = [];
             setPeers([]);
         };
-    }, [isJoined, roomName]);
+    }, [isJoined, roomName, username]);
 
     const handleWebSocketMessage = (data) => {
         console.log("WebSocket Message Received:", data);
@@ -247,6 +248,7 @@ export default function MeetingRoom() {
                 break;
         }
     };
+    handleWebSocketMessageRef.current = handleWebSocketMessage;
 
     const handleUserJoined = (userId, newUsername) => {
         // Ignore if it's us
