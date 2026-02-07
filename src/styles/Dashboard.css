@@ -1,0 +1,274 @@
+.dashboard-container {
+    min-height: 100vh;
+    background: var(--bg-main);
+    padding: 60px 40px;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbfd 100%);
+    padding: 24px 40px;
+    border-radius: 24px;
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid white;
+    box-shadow: 0 20px 40px rgba(163, 119, 100, 0.08);
+}
+
+.dashboard-header h1 {
+    background: linear-gradient(90deg, var(--primary) 0%, #c49a89 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info span {
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    background: white;
+    padding: 10px 24px;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border-light);
+}
+
+.logout-btn {
+    padding: 10px 22px;
+    background: #fff;
+    color: #ef4444;
+    border: 1px solid #fee2e2;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #ef4444;
+    color: white;
+    transform: scale(1.05);
+}
+
+.create-meeting-section {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    margin-bottom: 50px;
+    border: 2px solid white;
+    box-shadow: 0 30px 60px rgba(163, 119, 100, 0.1);
+}
+
+.create-meeting-section h2 {
+    color: var(--text-main);
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.create-meeting-section h2::before {
+    content: '';
+    width: 6px;
+    height: 24px;
+    background: var(--primary);
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.create-meeting-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-end;
+}
+
+.title-input {
+    flex: 2;
+    min-width: 250px;
+    padding: 18px 24px;
+    background: #fcfdfe;
+    border: 1px solid var(--border-light);
+    border-radius: 18px;
+    font-size: 16px;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+.date-inputs {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.date-inputs label {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.date-inputs input {
+    width: 100%;
+    padding: 16px 20px;
+    background: #fcfdfe;
+    border: 1px solid var(--border-light);
+    border-radius: 18px;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.create-meeting-form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 10px 20px rgba(163, 119, 100, 0.05);
+}
+
+.create-btn {
+    padding: 18px 45px;
+    background: linear-gradient(135deg, var(--primary) 0%, #c49a89 100%);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(163, 119, 100, 0.3);
+}
+
+.create-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(163, 119, 100, 0.4);
+}
+
+.meetings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.meeting-card {
+    background: white;
+    padding: 35px;
+    border-radius: 32px;
+    border: 1px solid white;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.meeting-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at top right, var(--primary-light), transparent);
+    opacity: 0.5;
+}
+
+.meeting-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(163, 119, 100, 0.12);
+    border-color: var(--border-accent);
+}
+
+.meeting-card h3 {
+    color: var(--text-main);
+    margin: 0 0 15px 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.room-id {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--primary-light);
+    padding: 6px 16px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.start-time {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 25px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.meeting-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.join-btn {
+    flex: 2;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.join-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.copy-btn {
+    flex: 1;
+    padding: 16px;
+    background: white;
+    color: var(--text-main);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.delete-meeting-btn {
+    padding: 16px;
+    background: #fff5f5;
+    color: #ff8787;
+    border: 1px solid #ffe3e3;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.delete-meeting-btn:hover {
+    background: #ffefef;
+    color: #fa5252;
+    border-color: #ffc9c9;
+}

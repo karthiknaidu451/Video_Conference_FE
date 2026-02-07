@@ -1,0 +1,52 @@
+:root {
+  --primary: #a37764;
+  /* Terracotta */
+  --primary-hover: #8e6250;
+  --primary-light: rgba(163, 119, 100, 0.12);
+
+  /* Colorful Lifestyle Palette */
+  --bg-main: #edf2fa;
+  /* Your requested light blue */
+  --bg-card: #ffffff;
+  --bg-subtle: #f0f4f9;
+
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+  --text-heading: #a37764;
+
+  --border-light: #e1e8f0;
+  --border-accent: rgba(163, 119, 100, 0.25);
+
+  --shadow-sm: 0 4px 12px rgba(163, 119, 100, 0.05);
+  --shadow-lg: 0 15px 35px rgba(163, 119, 100, 0.1);
+  --shadow-glow: 0 0 20px rgba(163, 119, 100, 0.15);
+
+  /* Additional accent color for "life" */
+  --accent-blue: #54a0ff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* Global Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cdd9e5;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
